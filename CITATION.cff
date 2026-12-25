@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: >-
+  If you use this repository or its code in your research, please cite the
+  associated manuscript. Complete bibliographic information will be added
+  when the manuscript's publication details are confirmed.
+title: "Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework"
+type: software
+version: 0.1.0
+abstract: >-
+  Reproducibility repository for an evolutionary game-theoretic framework
+  investigating selfish medium access control behavior in IEEE 802.11ah
+  networks. The repository is under preparation; source code and verified
+  release information will be added following the final code audit.
