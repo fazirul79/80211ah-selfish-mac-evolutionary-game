@@ -1,4 +1,5 @@
-cff-version: 1.2.0
+cff-version: 1.0.0
+license: MIT
 message: >-
   If you use this software or its associated datasets in your research,
   please cite this repository and the associated manuscript.
@@ -16,4 +17,4 @@ abstract: >-
   numerical consistency between the analytical probability model
   and stochastic event-generation and measurement procedures.
 repository-code: "https://github.com/fazirul79/80211ah-selfish-mac-evolutionary-game"
-license: MIT
+
