@@ -2,12 +2,12 @@ cff-version: 1.2.0
 message: >-
   If you use this software or its associated datasets in your research,
   please cite this repository and the associated manuscript.
-title: "Model C Simulator V2: Selfish MAC Behavior in IEEE 802.11ah Networks"
+title: "Model C Simulator: Selfish MAC Behavior in IEEE 802.11ah Networks"
 type: software
 authors:
   - family-names: Hashim
     given-names: Fazirulhisyam
-version: 2.0.0
+version: 1.0.0
 abstract: >-
   Python implementation of a stochastic contention-event sampling
   procedure based on the converged class-specific probabilities of
