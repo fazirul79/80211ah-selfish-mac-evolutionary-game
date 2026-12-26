@@ -16,7 +16,6 @@ The simulator assesses numerical consistency between the analytical probability 
 |---|---|
 | `simulator/` | Model C Simulator V2 Python implementation |
 | `analytical_model/` | Analytical reference data |
-| `configs/` | Experiment configuration resources |
 | `experiments/` | Raw Monte Carlo run data |
 | `results/` | Archived simulation summaries and QA results |
 | `results/reproduction/` | Independently reproduced campaign outputs |
