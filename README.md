@@ -93,3 +93,11 @@ If you use this implementation or its generated data, please cite the associated
 F. Hashim et al., “Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework,” manuscript submitted to *Engineering Science and Technology, an International Journal*.
 
 A DOI or archival identifier will be added when available.
+
+## License
+
+This software is distributed under the MIT License.
+
+Copyright (c) 2026 Universiti Putra Malaysia.
+
+See the [LICENSE](LICENSE) file for details.
