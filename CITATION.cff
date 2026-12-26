@@ -1,13 +1,18 @@
 cff-version: 1.2.0
 message: >-
-  If you use this repository or its code in your research, please cite the
-  associated manuscript. Complete bibliographic information will be added
-  when the manuscript's publication details are confirmed.
-title: "Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework"
+  If you use this software or its associated datasets in your research,
+  please cite this repository and the associated manuscript.
+title: "Model C Simulator V2: Selfish MAC Behavior in IEEE 802.11ah Networks"
 type: software
-version: 0.1.0
+authors:
+  - family-names: Hashim
+    given-names: Fazirulhisyam
+version: 2.0.0
 abstract: >-
-  Reproducibility repository for an evolutionary game-theoretic framework
-  investigating selfish medium access control behavior in IEEE 802.11ah
-  networks. The repository is under preparation; source code and verified
-  release information will be added following the final code audit.
+  Python implementation of a stochastic contention-event sampling
+  procedure based on the converged class-specific probabilities of
+  the analytical evolutionary game-theoretic formulation for selfish
+  MAC behavior in IEEE 802.11ah networks. The simulator assesses
+  numerical consistency between the analytical probability model
+  and stochastic event-generation and measurement procedures.
+repository-code: "https://github.com/fazirul79/80211ah-selfish-mac-evolutionary-game"
