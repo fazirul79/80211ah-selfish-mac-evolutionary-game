@@ -1,105 +1,83 @@
-[README.md](https://github.com/user-attachments/files/36847816/README.md)
-# Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks
+# Model C Simulator V2: Selfish MAC Behavior in IEEE 802.11ah Networks
 
-**An Evolutionary Game-Theoretic Framework**
+This repository provides the Python implementation and reproducibility data for **Model C Simulator V2**, developed to support the evolutionary game-theoretic analysis of selfish MAC behavior in IEEE 802.11ah networks.
 
-This repository is being prepared to support the reproducibility of the research reported in:
+## 1. Overview
 
-> **“Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework”**
+Model C Simulator V2 implements a stochastic contention-event sampling procedure using the converged class-specific probabilities obtained from the analytical formulation.
 
-## Repository status
+The simulator is designed to assess the numerical consistency between the analytical probability model and its stochastic event-generation and measurement procedures.
 
-The repository structure and documentation are being prepared. Source code, experiment configurations, and reproducibility materials will be added after the final code audit and execution checks.
+**Important:** This simulator is a model-consistency and implementation-compliance tool. It is a MAC-level validation of the analytical model of our work on "Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework".
 
-**Important:** Until that process is complete, this repository should not be treated as a complete, executable release of the study.
+## 2. Repository Structure
 
-## Research overview
+| Directory | Description |
+|---|---|
+| `simulator/` | Model C Simulator V2 Python implementation |
+| `analytical_model/` | Analytical reference data |
+| `configs/` | Experiment configuration resources |
+| `experiments/` | Raw Monte Carlo run data |
+| `results/` | Simulation summaries and QA results |
+| `validation/` | Analytical comparison and equation-level checks |
+| `docs/` | Technical report and methodology documentation |
 
-This study investigates selfish medium access control (MAC) behaviour in IEEE 802.11ah networks using an evolutionary game-theoretic framework. It considers the interaction between honest and selfish stations, analytical modelling of their contention behaviour, and mechanisms intended to detect and suppress selfish access.
+## 3. Simulation Campaign
 
-The study includes:
+The initial V2 campaign comprises:
 
-- An aggregate common-\(p\) mean-field formulation used as an analytical reference.
-- A class-specific finite-population formulation that distinguishes honest and selfish stations through separate collision probabilities.
-- Evolutionary-game analysis of the interaction between honest and selfish strategies.
-- An access-point-assisted detection mechanism evaluated under different levels of selfish contention aggressiveness.
-- Event-driven MAC-level experiments examining selected contention and transmission behaviours.
-- Fairness and ACK-suppression experiments.
-- Numerical stability assessments using throughput-based and reciprocal-delay-based payoff functions.
+- 9 configurations, covering three values of K and three selfish-population fractions.
+- 15 independent random-seed runs per configuration.
+- 135 simulation runs in total.
+- 100,000 generic virtual contention events per run.
+- 20,000 tagged renewal service cycles per class per run.
 
-## Scope and modelling assumptions
+## 4. Analytical Consistency Results
 
-The results should be interpreted within the assumptions and abstraction levels stated in the manuscript. In particular, the study uses representative restricted-access-window (RAW) configurations and saturated-traffic assumptions for the relevant evaluations.
+The reported mean absolute percentage errors (MAPE) are:
 
-The event-driven experiments examine selected MAC-level behaviours. They are **not** presented as a complete packet-level implementation of the IEEE 802.11ah protocol stack.
+| Metric | MAPE |
+|---|---:|
+| Aggregate throughput | 0.0889% |
+| Honest collision probability | 0.1251% |
+| Selfish collision probability | 0.1338% |
+| Honest access probability | 0.0917% |
+| Selfish access probability | 0.0950% |
 
-The Monte Carlo assessment samples contention events using converged class-specific analytical probabilities. It is intended to assess numerical consistency between the analytical event formulation and its Monte Carlo implementation; it is **not** an independent validation using a separate packet-level IEEE 802.11ah simulator.
+These small discrepancies are consistent with stochastic sampling from the converged analytical probabilities. They demonstrate numerical implementation consistency under the adopted formulation, rather than independent predictive validation.
 
-The manuscript also identifies conditions not explicitly modelled, including detailed beacon/TIM and inter-RAW scheduling, channel fading, hidden terminals, mobility, and adaptive attack behaviour. These limitations should be considered when interpreting the findings and their generalizability.
+## 5. Running the Simulator
 
-## Repository organisation
+Install the required Python dependencies:
 
-The following structure is planned. Directories will be populated as the corresponding code and materials complete the audit.
-
-```text
-80211ah-selfish-mac-evolutionary-game/
-├── README.md
-├── RUN_INSTRUCTIONS.md
-├── requirements.txt
-├── CITATION.cff
-├── LICENSE
-├── .gitignore
-├── analytical_model/
-├── simulator/
-├── experiments/
-├── validation/
-├── configs/
-├── results/
-└── docs/
+```bash
+pip install -r requirements.txt
 ```
 
-### Planned contents
+Run the 135-run campaign using:
 
-| Directory or file | Purpose |
-|---|---|
-| `analytical_model/` | Analytical formulations, numerical solver, and equilibrium calculations. |
-| `simulator/` | Event-driven MAC-level simulation components. |
-| `experiments/` | Detector, fairness, ACK-suppression, and other experiment scripts. |
-| `validation/` | Analytical–Monte Carlo consistency checks and validation utilities. |
-| `configs/` | Experiment parameters, configurations, and random-seed settings. |
-| `results/` | Generated data, tables, and figures associated with the manuscript. |
-| `docs/` | Additional descriptions of the model, assumptions, and implementation. |
-| `RUN_INSTRUCTIONS.md` | Installation, execution, and output-generation instructions. |
-| `requirements.txt` | Python dependencies, once the final environment is confirmed. |
+```bash
+python simulator/modelc_simulator_v2.py --runs 15 --events 100000 --packets 20000 --outdir results
+```
 
-## Reproducibility
+The explicit parameters reproduce the campaign settings. The script's built-in defaults may differ from these settings.
 
-The intended release will provide, where applicable:
+## 6. Technical Documentation
 
-1. The source code for the analytical model and numerical calculations.
-2. The event-driven MAC-level simulation code.
-3. Experiment configuration files and random seeds.
-4. Scripts for reproducing the reported analyses, tables, and figures.
-5. Software requirements and step-by-step execution instructions.
+Refer to [`docs/MODEL_C_SIMULATOR_V2_REPORT.md`](docs/MODEL_C_SIMULATOR_V2_REPORT.md) for the implementation details, methodology, equations, QA procedures, results, and limitations.
 
-The exact commands and expected outputs will be documented in `RUN_INSTRUCTIONS.md` after the code audit and reproducibility tests have been completed.
+## 7. Scope and Limitations
 
-## How to use this repository
+Model C Simulator V2 samples generic contention events using probabilities supplied by the analytical formulation. It does not independently reconstruct the complete IEEE 802.11ah MAC operation.
 
-The repository is not yet ready for execution. Please revisit this section after the source-code release, when the installation and run instructions will be available.
+In particular, it should not be interpreted as a full implementation of packet-level backoff evolution, channel sensing, retransmission behavior, beacon/TIM scheduling, or the complete IEEE 802.11ah protocol stack.
 
-## Citation
+The delay estimates are diagnostic outputs and should be interpreted according to the methodology described in the technical report.
 
-If you use this work, please cite the associated manuscript:
+## 8. Citation
 
-> Hashim, F. (and co-authors). “Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework.” Manuscript submitted to the *Journal of Engineering Science and Technology*.
+If you use this implementation or its generated data, please cite the associated manuscript:
 
-The complete bibliographic details and a machine-readable citation record will be added when the publication details are confirmed.
+F. Hashim et al., “Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework,” manuscript submitted to *Engineering Science and Technology, an International Journal*.
 
-## License
-
-A license will be specified before the source code is publicly released. Until then, no additional permission to reuse, modify, or redistribute repository contents should be inferred.
-
-## Contact
-
-For questions about the research or repository, please contact the corresponding author through the contact information provided in the associated manuscript.
+A DOI or archival identifier will be added when available.
