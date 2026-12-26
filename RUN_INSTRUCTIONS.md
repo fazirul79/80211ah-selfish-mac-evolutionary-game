@@ -1,14 +1,14 @@
-# Run Instructions — Model C Simulator V2
+# Run Instructions — Model C Simulator
 
 ## 1. Overview
 
-This document describes how to install, execute, and reproduce the initial Monte Carlo compliance campaign using Model C Simulator V2.
+This document describes how to install, execute, and reproduce the initial Monte Carlo compliance campaign using Model C Simulator.
 
 The simulator implements stochastic generic virtual contention-event sampling using the converged class-specific attempt probabilities obtained from the frozen analytical formulation.
 
 It is intended to assess numerical consistency between the analytical probability model and the stochastic event-generation and measurement procedures.
 
-**Scope:** Model C Simulator V2 is a model-compliance sampler. It is a MAC-level validation of the analytical model our work on "Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework".
+**Scope:** Model C Simulator is a model-compliance sampler. It is a MAC-level validation of the analytical model of our work on "Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework".
 
 ## 2. Software Requirements
 
