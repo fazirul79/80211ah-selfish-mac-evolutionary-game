@@ -6,9 +6,9 @@ This repository provides the Python implementation and reproducibility data for 
 
 Model C Simulator V2 implements a stochastic contention-event sampling procedure using the converged class-specific probabilities obtained from the analytical formulation.
 
-The simulator is designed to assess the numerical consistency between the analytical probability model and its stochastic event-generation and measurement procedures.
+The simulator assesses numerical consistency between the analytical probability model and its stochastic event-generation and measurement procedures.
 
-**Important:** This simulator is a model-consistency and implementation-compliance tool. It is a MAC-level validation of the analytical model of our work on "Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework".
+**Important:** This implementation is a model-consistency and implementation-compliance tool. 
 
 ## 2. Repository Structure
 
@@ -18,13 +18,14 @@ The simulator is designed to assess the numerical consistency between the analyt
 | `analytical_model/` | Analytical reference data |
 | `configs/` | Experiment configuration resources |
 | `experiments/` | Raw Monte Carlo run data |
-| `results/` | Simulation summaries and QA results |
+| `results/` | Archived simulation summaries and QA results |
+| `results/reproduction/` | Independently reproduced campaign outputs |
 | `validation/` | Analytical comparison and equation-level checks |
 | `docs/` | Technical report and methodology documentation |
 
 ## 3. Simulation Campaign
 
-The initial V2 campaign comprises:
+The initial simulation campaign comprises:
 
 - 9 configurations, covering three values of K and three selfish-population fractions.
 - 15 independent random-seed runs per configuration.
@@ -34,7 +35,7 @@ The initial V2 campaign comprises:
 
 ## 4. Analytical Consistency Results
 
-The reported mean absolute percentage errors (MAPE) are:
+The initial campaign produced the following mean absolute percentage errors (MAPE):
 
 | Metric | MAPE |
 |---|---:|
@@ -44,37 +45,49 @@ The reported mean absolute percentage errors (MAPE) are:
 | Honest access probability | 0.0917% |
 | Selfish access probability | 0.0950% |
 
-These small discrepancies are consistent with stochastic sampling from the converged analytical probabilities. They demonstrate numerical implementation consistency under the adopted formulation, rather than independent predictive validation.
+These small discrepancies are expected from stochastic sampling using the converged analytical probabilities. They demonstrate numerical implementation consistency under the adopted formulation, rather than independent predictive validation.
 
 ## 5. Running the Simulator
 
 Install the required Python dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Run the 135-run campaign using:
+Run the initial 135-run campaign using:
 
 ```bash
-python simulator/modelc_simulator_v2.py --runs 15 --events 100000 --packets 20000 --outdir results
+python simulator/modelc_simulator_v2.py --runs 15 --events 100000 --packets 20000 --outdir results/new_run
 ```
 
-The explicit parameters reproduce the campaign settings. The script's built-in defaults may differ from these settings.
+The explicit parameters reproduce the initial campaign settings. The script's built-in defaults use different event and service-cycle counts.
 
-## 6. Technical Documentation
+The output directory is specified separately to avoid overwriting archived campaign or reproduction results.
 
-Refer to [`docs/MODEL_C_SIMULATOR_V2_REPORT.md`](docs/MODEL_C_SIMULATOR_V2_REPORT.md) for the implementation details, methodology, equations, QA procedures, results, and limitations.
+## 6. Reproducibility Verification
 
-## 7. Scope and Limitations
+The simulator was independently executed in a separate local Windows environment using Python 3.12.10, NumPy 2.5.5, and pandas 3.1.2.
 
-Model C Simulator V2 samples generic contention events using probabilities supplied by the analytical formulation. It does not independently reconstruct the complete IEEE 802.11ah MAC operation.
+All nine configurations and 135 runs completed successfully. The five MAPE metrics were reproduced with a maximum absolute difference of approximately 6.36 × 10⁻¹⁵ compared with the archived campaign.
 
-In particular, it should not be interpreted as a full implementation of packet-level backoff evolution, channel sensing, retransmission behavior, beacon/TIM scheduling, or the complete IEEE 802.11ah protocol stack.
+The reproduction outputs and execution report are available in [`results/reproduction/`](results/reproduction/).
 
-The delay estimates are diagnostic outputs and should be interpreted according to the methodology described in the technical report.
+This verification demonstrates software execution and numerical reproducibility under the adopted analytical formulation. It does not constitute independent validation of the analytical model.
 
-## 8. Citation
+## 7. Technical Documentation
+
+Refer to [`docs/MODEL_C_SIMULATOR_V2_REPORT.md`](docs/MODEL_C_SIMULATOR_V2_REPORT.md) for implementation details, methodology, equations, QA procedures, results, and limitations.
+
+## 8. Scope and Limitations
+
+Model C Simulator V2 samples generic contention events using probabilities supplied by the analytical formulation. 
+
+The delay estimates are generated separately using a tagged finite-retry renewal-cycle Monte Carlo procedure. They are diagnostic outputs and are not covered by the five-metric MAPE reproduction comparison.
+
+All results should be interpreted within the assumptions and limitations documented in the technical report.
+
+## 9. Citation
 
 If you use this implementation or its generated data, please cite the associated manuscript:
 
