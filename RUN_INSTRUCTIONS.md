@@ -1,61 +1,112 @@
-[RUN_INSTRUCTIONS.md](https://github.com/user-attachments/files/36847916/RUN_INSTRUCTIONS.md)
-# Run Instructions
+# Run Instructions — Model C Simulator V2
 
-## 1. Repository Status
+## 1. Overview
 
-This repository is currently under preparation.
+This document describes how to install, execute, and reproduce the initial Monte Carlo compliance campaign using Model C Simulator V2.
 
-The source code, experiment configurations, and execution scripts are being reviewed and tested before public release.
+The simulator implements stochastic generic virtual contention-event sampling using the converged class-specific attempt probabilities obtained from the frozen analytical formulation.
 
-Therefore, the commands and procedures below describe the planned workflow. They should not be treated as verified execution commands until the final code release.
+It is intended to assess numerical consistency between the analytical probability model and the stochastic event-generation and measurement procedures.
+
+**Scope:** Model C Simulator V2 is a model-compliance sampler. It is a MAC-level validation of the analytical model our work on "Modeling and Suppressing Selfish MAC Behavior in IEEE 802.11ah Networks: An Evolutionary Game-Theoretic Framework".
 
 ## 2. Software Requirements
 
-The intended environment includes:
-
-- Python 3.x
+- Python 3.9 or later
 - NumPy
-- SciPy
-- Pandas
-- Matplotlib
+- pandas
 
-The exact Python version and package dependencies will be specified in `requirements.txt` after the final environment audit.
+The Python standard library modules used by the script do not require separate installation.
 
 ## 3. Installation
 
-After the source code is released, users will be able to clone the repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/fazirul79/80211ah-selfish-mac-evolutionary-game.git
 cd 80211ah-selfish-mac-evolutionary-game
 ```
 
-The verified installation commands will be provided in a subsequent update.
+Install the required dependencies:
 
-## 4. Experimental Workflow
+```bash
+python -m pip install -r requirements.txt
+```
 
-The planned execution workflow consists of the following components:
+## 4. Simulator Location
 
-1. Analytical model and numerical calculations.
-2. Class-specific finite-population analysis.
-3. Monte Carlo consistency assessment.
-4. Event-driven MAC-level experiments.
-5. AP-assisted detector evaluation.
-6. Jain fairness and ACK-suppression experiments.
-7. Throughput-based and reciprocal-delay-based evolutionary stability analysis.
+The main implementation is located at:
 
-## 5. Reproducing Results
+```text
+simulator/modelc_simulator_v2.py
+```
 
-The final release will include scripts and configuration files to reproduce the relevant numerical results, tables, and figures reported in the manuscript.
+The script accepts the following command-line parameters:
 
-Random seeds and experiment parameters will be documented wherever applicable.
+| Parameter | Description |
+|---|---|
+| `--runs` | Number of independent runs per configuration |
+| `--events` | Number of generic virtual contention events per run |
+| `--packets` | Number of tagged renewal service cycles per class and run |
+| `--outdir` | Directory for generated output files |
 
-## 6. Important Notes
+To inspect all available options:
 
-- The Monte Carlo assessment evaluates numerical consistency with the analytical event formulation.
-- The event-driven experiments represent selected MAC-level behaviours, not a complete IEEE 802.11ah protocol-stack implementation.
-- Results should be interpreted within the modelling assumptions and limitations described in the manuscript.
+```bash
+python simulator/modelc_simulator_v2.py --help
+```
 
-## 7. Updates
+## 5. Reproducing the Initial V2 Campaign
 
-This document will be updated after the final source-code audit, dependency verification, and reproducibility tests.
+The initial campaign consists of:
+
+- 9 configurations: K = {1, 2, 4} and epsilon = {0.1, 0.2, 0.3}.
+- 15 independent runs per configuration.
+- 135 simulation runs in total.
+- 100,000 generic virtual contention events per run.
+- 20,000 tagged renewal service cycles per class per run.
+
+Execute the campaign from the repository root:
+
+```bash
+python simulator/modelc_simulator_v2.py --runs 15 --events 100000 --packets 20000 --outdir results/v2_reproduction
+```
+
+The explicit parameters are important because the script's built-in defaults use different event and service-cycle counts.
+
+## 6. Generated Outputs
+
+The execution generates the following principal files in the specified output directory:
+
+- `modelc_v2_analytical_reference.csv`
+- `modelc_v2_raw_runs.csv`
+- `modelc_v2_summary_by_config.csv`
+- `modelc_v2_config_comparison.csv`
+- `modelc_v2_mape.csv`
+- `MODEL_C_SIMULATOR_V2_REPORT.md`
+
+These outputs contain the analytical reference values, individual run records, configuration-level statistics, analytical-to-simulation comparisons, MAPE summaries, and an execution report.
+
+The repository also contains the archived equation-level QA and campaign summary files under `validation/` and `results/`.
+
+## 7. Interpretation of Results
+
+The small differences between the Monte Carlo estimates and analytical reference values are expected because the stochastic event-generation procedure samples directly from the converged Model C probabilities.
+
+Therefore, the results demonstrate numerical implementation consistency and measurement accounting under the adopted analytical formulation. They should not be interpreted as independent predictive validation of the analytical model.
+
+The delay estimates are generated separately using tagged finite-retry renewal-cycle Monte Carlo. They remain diagnostic and should not be presented as analytical-versus-simulation validation without a fully specified corresponding analytical delay equation.
+
+## 8. Scope and Limitations
+
+The simulator samples generic virtual contention events using class-specific Bernoulli attempt indicators. It does not implement individual station backoff-counter evolution or the complete IEEE 802.11ah MAC protocol stack.
+
+The results must be interpreted within the assumptions and limitations documented in:
+
+`docs/MODEL_C_SIMULATOR_V2_REPORT.md`
+
+## 9. Reproducibility Notes
+
+The initial campaign uses a dedicated seed namespace and 135 unique run seeds. The analytical fixed-point solver uses a damping factor of 0.5 and a convergence tolerance of 1e-12.
+
+For reproducibility, retain the explicit campaign parameters and record the Python and package versions used in subsequent executions.
