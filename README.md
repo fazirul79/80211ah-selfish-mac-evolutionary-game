@@ -1,10 +1,10 @@
-# Model C Simulator V2: Selfish MAC Behavior in IEEE 802.11ah Networks
+# Model C Simulator: Selfish MAC Behavior in IEEE 802.11ah Networks
 
-This repository provides the Python implementation and reproducibility data for **Model C Simulator V2**, developed to support the evolutionary game-theoretic analysis of selfish MAC behavior in IEEE 802.11ah networks.
+This repository provides the Python implementation and reproducibility data for **Model C Simulator**, developed to support the evolutionary game-theoretic analysis of selfish MAC behavior in IEEE 802.11ah networks.
 
 ## 1. Overview
 
-Model C Simulator V2 implements a stochastic contention-event sampling procedure using the converged class-specific probabilities obtained from the analytical formulation.
+Model C Simulator implements a stochastic contention-event sampling procedure using the converged class-specific probabilities obtained from the analytical formulation.
 
 The simulator assesses numerical consistency between the analytical probability model and its stochastic event-generation and measurement procedures.
 
@@ -14,7 +14,7 @@ The simulator assesses numerical consistency between the analytical probability 
 
 | Directory | Description |
 |---|---|
-| `simulator/` | Model C Simulator V2 Python implementation |
+| `simulator/` | Model C Simulator Python implementation |
 | `analytical_model/` | Analytical reference data |
 | `experiments/` | Raw Monte Carlo run data |
 | `results/` | Archived simulation summaries and QA results |
@@ -80,7 +80,7 @@ Refer to [`docs/MODEL_C_SIMULATOR_V2_REPORT.md`](docs/MODEL_C_SIMULATOR_V2_REPOR
 
 ## 8. Scope and Limitations
 
-Model C Simulator V2 samples generic contention events using probabilities supplied by the analytical formulation. 
+Model C Simulator samples generic contention events using probabilities supplied by the analytical formulation. 
 
 The delay estimates are generated separately using a tagged finite-retry renewal-cycle Monte Carlo procedure. They are diagnostic outputs and are not covered by the five-metric MAPE reproduction comparison.
 
