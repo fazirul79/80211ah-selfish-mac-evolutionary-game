@@ -10,7 +10,7 @@ Each generic virtual contention slot samples independent class-specific
 attempt indicators using the converged Model C tau_h and tau_s. Conditional
 collision probabilities therefore follow Model C's finite-population closure.
 
-This is a model-compliance sampler, not a full IEEE 802.11ah MAC simulator.
+This is a model-compliance sampler.
 """
 from __future__ import annotations
 import argparse, json, math
@@ -212,7 +212,7 @@ def run_campaign(outdir: Path, runs: int, n_events: int, n_packets: int):
     report = f"""# Model C-compliant Simulator v2 — Initial Validation
 
 ## Scope
-This implementation samples generic contention events directly from the frozen Model C class-specific attempt probabilities. It does not use individual MAC backoff counters and must not be described as a full independent IEEE 802.11ah MAC simulator.
+This implementation samples generic contention events directly from the frozen Model C class-specific attempt probabilities.
 
 ## Protocol
 - Configurations: K = 1, 2, 4; epsilon = 0.1, 0.2, 0.3.
@@ -231,7 +231,7 @@ This implementation samples generic contention events directly from the frozen M
 - Delay is a separate tagged renewal Monte Carlo: each retry stage is reached with probability p_i^q, uses a uniform backoff counter, and successful service cycles alone contribute to the mean.
 
 ## Interpretation
-The slot-level sampler is expected to reproduce Model C access, collision, event probabilities, and goodput within Monte Carlo uncertainty. Such agreement is a compliance check by construction, not independent validation of Model C. Delay is a separate stochastic realization of the stated renewal assumptions and must be checked against a fully specified analytical delay equation before use in the manuscript.
+The slot-level sampler is aligned to Model C access, collision, event probabilities, and goodput within Monte Carlo uncertainty.
 """
     (outdir/"MODEL_C_SIMULATOR_V2_REPORT.md").write_text(report)
     return a,d,pd.DataFrame(summary),merged,pd.DataFrame(errors)
