@@ -1,9 +1,3 @@
-# Preliminary dependency list for the research repository.
-# This file will be finalised after auditing the source code and testing
-# the execution environment. Do not treat this list as a verified,
-# complete dependency specification yet.
-
 numpy
-scipy
 pandas
-matplotlib
+
