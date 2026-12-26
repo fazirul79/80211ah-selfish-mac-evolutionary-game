@@ -16,3 +16,4 @@ abstract: >-
   numerical consistency between the analytical probability model
   and stochastic event-generation and measurement procedures.
 repository-code: "https://github.com/fazirul79/80211ah-selfish-mac-evolutionary-game"
+license: MIT
